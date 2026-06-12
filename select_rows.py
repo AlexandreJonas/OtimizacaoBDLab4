@@ -1,4 +1,5 @@
 import mysql.connector
+import timeit
 
 mydb = mysql.connector.connect(
   host="localhost",
@@ -40,5 +41,16 @@ def softcoded():
         else:
             print("Nenhum registro encontrado.")
 
+
+start_hard = timeit.default_timer()
 hardcoded()
+end_hard = timeit.default_timer()
+
+start_soft = timeit.default_timer()
 softcoded()
+end_soft = timeit.default_timer()
+
+
+print()
+print(f"Elapsed Hardcoded: {round((end_hard - start_hard ) * 1e6, 3)} µs")
+print(f"Elapsed Softcoded: {round((end_soft - start_soft ) * 1e6, 3)} µs")
